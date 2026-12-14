@@ -1,0 +1,130 @@
+% Transcripción del informe original (julio de 2025), sin las correcciones del docente.
+% El texto y las figuras se reproducen tal como se entregaron.
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+
+\title{Practica especial - Grupo 9 - Detección de metales no ferromagneticos}
+\author{Francisco Maresca, Santino Viviani y Lucas Virzi}
+\date{July 2025}
+
+\begin{document}
+\maketitle
+
+\section{Resumen}
+
+El estudio demostró la eficacia de un detector de metales no ferromagnéticos. Este sistema aprovecha el principio de inducción electromagnética: cuando metales como cobre, aluminio, bronce, oro o plata se exponen a un campo magnético alterno, generan corrientes parásitas que alteran la inductancia de una bobina, modificando así la frecuencia de resonancia del circuito.
+
+Un hallazgo clave fue que la detectabilidad del material no depende de su masa o volumen. Esto se comprobó al comparar las señales de dos piezas de aluminio con una diferencia de masa de más de 10 veces la otra (5,83 gr. y 62,9 gr.). Absolutamente todos los metales probados causaron una reducción característica en la amplitud de la señal, confirmando así tanto la sensibilidad del sistema como su correcto funcionamiento. Sin embargo, el aluminio mostró un patrón único, combinando una disminución drástica de amplitud con un aumento de frecuencia, lo que lo distingue claramente de otros metales no ferrosos.
+
+La implementación práctica del sistema se mejoró con la implementación de un diodo LED, creando así un detector visualmente intuitivo que responde instantáneamente a la presencia de metales no ferromagnéticos. Esta versión mantuvo la capacidad de detección mientras eliminó la necesidad de analizar distintas señales.
+
+Las aplicaciones potenciales de este diseño son numerosas, desde controles de seguridad hasta usos industriales y arqueológicos. No obstante, el estudio también reveló limitaciones, mientras el sistema es excelente para detectar presencia metálica, no puede distinguir entre diferentes tipos de metales. Esto sugiere que para aplicaciones que requieran identificación precisa de materiales, sería necesario incorporar técnicas adicionales o circuitos más sofisticados\cite{kraftmakher}.
+
+\section{Introducción}
+
+La detección de metales se ha vuelto más importante que nunca. Los detectores de metales han conseguido grandes aportes en seguridad, arqueología, industria y ciencia, permitiendo detectar objetos metálicos sin ningún tipo de contacto directo. Si bien es posible detectar metales ferromagnéticos con facilidad, la detección de metales no ferromagnéticos como el cobre, aluminio o el bronce, entre otros, requiere de una estrategia diferente.
+
+Al introducir los materiales no ferromagnéticos dentro de un campo magnético de corriente alterna, según la ley de Faraday, aparece una fuerza electromotriz inducida la cual da lugar a las corrientes de Foucault dentro de la muestra (el material). Estas corrientes de Foucault generan su propio campo magnético, que a su vez modifica el campo magnético cercano haciendo posible la detección de la presencia de estos tipos de materiales en un campo magnético. Para detectar estas corrientes de Foucault el uso de un circuito resonante es simple y sensible, en este sistema los cambios producidos por la presencia del material se traducen como pequeños cambios en la inductancia efectiva, lo cual puede afectar la frecuencia natural de oscilación del sistema. El circuito resonante (Colpitts, en este caso) se trata de un tipo de oscilador LC en el cual la frecuencia de oscilación depende de una red capacitiva y una bobina, la cual varía su inductancia efectiva, variando la frecuencia de oscilación del sistema, permitiendo la detección del metal. Como estas variaciones de frecuencia suelen ser pequeñas se utiliza una técnica conocida como ``Beat Oscillations technique'', la cual mezcla la señal del oscilador con una señal de frecuencia similar. El resultado es una señal cuya frecuencia es la diferencia entre ambas lo cual permitirá obtener una señal audible proporcional al material introducido. Como objetivo de esta experiencia se plantea la caracterización de las diferentes partes del circuito, la detección de metales no ferromagnéticos, esta última teniendo en cuenta la cantidad de material introducida en el detector. Por último se busca ver la detección de un material mediante un diodo LED. Ademas se plantea la hipótesis acerca de si el detector de metales puede utilizarse también para distinguirlos a través de un análisis de las señales obtenidas.
+
+\section{Desarrollo experimental}
+
+El primer segmento del circuito \ref{fig:oscilador} constituye la red de desfase, compuesta por la resistencia $R_v = (608 \pm 30{,}4)\,\Omega$ en serie con el condensador $C_1 = (220 \pm 11)$\,nf, la bobina $L = (2{,}9 \pm 0{,}29)$\,mH en paralelo con el condensador $C_2 = (47 \pm 2{,}35)$\,nf, y la resistencia $R_3 = (1000 \pm 50)\,\Omega$ en paralelo con $C_2$. Su función no es la amplificación, sino la introducción de un retardo de fase cercano a 180$^\circ$ en la señal en la frecuencia de operación: cada etapa RC (y el circuito resonante formado por L1--C2) provoca un desplazamiento progresivo de la tensión, de modo que, tras atravesar las tres etapas, la señal de salida se encuentra invertida respecto a la entrada. Debido a que cada sección disipa energía, si esta red operase de forma aislada, la señal se atenuaría rápidamente y no sería sostenible. Para compensar dichas pérdidas y cerrar el lazo de oscilación, la salida de la red de desfase se conecta a un amplificador inversor basado en un amplificador operacional TL081. Este amplificador proporciona otros 180$^\circ$ de desfase y amplifica la señal con una ganancia determinada por la relación $\frac{R_1}{R_2}$, logrando que, en la frecuencia en la que la red introduce aproximadamente $\pi$ radianes (180$^\circ$) de retraso, la suma total de desfases alcance los 360$^\circ$, resultando en una realimentación positiva. Esto hace que cualquier perturbación pequeña en la señal se refuerce cíclicamente, iniciando y manteniendo la oscilación senoidal. Si la ganancia del lazo fuera excesiva, la amplitud de la señal crecería indefinidamente hasta saturar el operacional. Para evitarlo, se colocan dos diodos en configuración antiparalela en la rama de retroalimentación del TL081. Estos diodos permanecen en estado de corte cuando la señal es pequeña manteniendo la ganancia necesaria para arrancar la oscilación, pero comienzan a conducir cuando la salida supera aproximadamente 0,7\,V, reduciendo la ganancia efectiva y limitando el crecimiento de la amplitud. De esta forma, la oscilación se autorregula y estabiliza en un nivel constante sin presentar distorsiones excesivas.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{oscilador.png}
+  \caption{Enter Caption}
+  \label{fig:oscilador}
+\end{figure}
+
+El siguiente sector \ref{fig:mezclador} comprende la etapa de mezcla de señales, en la que la portadora senoidal del oscilador y la señal moduladora externa, un seno de amplitud 1\,Vpp a una frecuencia de 1\,MHz, se combinan resistivamente mediante resistencias $R_4 = (1000 \pm 50)\,\Omega$ (portadora) y $R_5 = (1000 \pm 50)\,\Omega$ (moduladora), convergiendo en un nodo común. La tensión en dicho nodo es la suma de ambas señales, sin realizar todavía el proceso de modulación. A continuación, un diodo 1N4148 funciona como detector primitivo: al recortar la parte negativa de la onda mixta, produce una forma de pulso cuya envolvente refleja la variación de amplitud introducida por la señal moduladora. Esa envolvente representa la información de interés. Finalmente, un filtro pasa bajos de segundo orden, formado por los pares $R_6 = (1000 \pm 50)\,\Omega$--$C_3 = (220 \pm 11)$\,nf y $R_7 = (2200 \pm 110)\,\Omega$--$C_4 = (100 \pm 5)$\,nf, atenúa significativamente las componentes de alta frecuencia (la portadora) y permite el paso únicamente de las variaciones lentas de tensión, es decir, la envolvente que reproducirá fielmente la señal moduladora original. La señal en el nodo de salida de este filtro puede ser enviada a un sistema de medición o a un altavoz para su visualización. Todo el conjunto funciona gracias a una alimentación simétrica de $\pm 15$\,V, esencial para que el TL081 pueda operar correctamente en torno a 0\,V, manejando tanto componentes positivas como negativas de la señal.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{mezclador.png}
+  \caption{Mezclador y filtro pasa bajos}
+  \label{fig:mezclador}
+\end{figure}
+
+Tras verificar el correcto funcionamiento del circuito, se llevaron a cabo experimentos para analizar el impacto de la inserción de materiales metálicos no ferromagnéticos en el comportamiento de la corriente de la bobina del oscilador. Para ello, se introdujeron diversos metales en el interior del núcleo inductivo y se registraron las variaciones en la frecuencia de oscilación del sistema. Inicialmente se introdujeron distintas cantidades de aluminio dentro del núcleo de la bobina con el objetivo de evaluar la relación entre la cantidad de material conductor y la frecuencia de oscilación. Posteriormente, se replicó la experimentación empleando otros metales: oro, cobre y bronce. Esto, con el fin de analizar si cada material produce distintas alteraciones en la frecuencia de oscilación, en función de sus propiedades eléctricas y magnéticas, principalmente su conductividad.
+
+\section{Resultados}
+
+\subsection{Caracterización del circuito}
+
+En primera instancia se caracterizaron las distintas secciones del circuito para identificar el correcto funcionamiento de éstas. El oscilador estaba compuesto por los circuitos denominados como amplificador y desfasador, cuya señal de salida se puede observar en la figura \ref{fig:caracterizacion}, comparada con la señal enviada por el TL081. Se puede apreciar como la señal inicial (azul), se ve desfasada 180$^\circ$ y amplificada a la salida del circuito oscilador (señal roja).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{caracterizacion_oscilador.png}
+  \caption{Voltaje de salida del circuito con ambas coronas cilíndricas de aluminio.}
+  \label{fig:caracterizacion}
+\end{figure}
+
+Al caracterizar el circuito mezclador y el filtro pasa-bajos, se obtuvieron las figuras \ref{fig:caracterizacion} y \ref{fig:caracterizacion} respectivamente.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{mezclador_senales.png}
+  \caption{Análisis del funcionamiento del mezclador. En rojo se denota la señal que atraviesa el oscilador. En verde se observa la señal sinusoidal emitida por el generador de corriente alterna. En azul se aprecia la señal a la salida del mezclador.}
+  \label{fig:mezclador_senales}
+\end{figure}
+
+Mediante la figura \ref{fig:mezclador_senales} se corroboró el funcionamiento del circuito mezclador. Los picos de las tres señales coinciden a lo largo del tiempo, por lo cual las señales roja y verde están mezclándose de manera correcta, derivando esto en la señal azul, la cual será la señal de entrada del filtro pasa-bajos.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{filtro.png}
+  \caption{Amplitud de la señal en función de la frecuencia enviada para el filtro pasa-bajos.}
+  \label{fig:filtro}
+\end{figure}
+
+Mediante esta figura se puede corroborar el correcto funcionamiento del filtro, ya que para frecuencias bajas la amplitud de la señal enviada es mayor y a frecuencias de orden superior, esta señal se atenúa.
+
+\subsection{Detección de metales}
+
+La primera cuestión a responder es si la cantidad de material dentro del solenoide influye significativamente en la variación de frecuencia. Ya que si esto ocurriese se debería tener en cuenta tanto la masa como el volumen de cada material introducido al solenoide. Para esto se utilizaron dos coronas cilíndricas de aluminio con distinta masa. El ``aluminio hueco'' tenía una masa de 5,83 gr., mientras que el ``aluminio relleno'' tenía una masa de 62,9 gr., ambos con altura de 8 cm. El solenoide tenía una altura de 4 cm., por lo que el interior del solenoide estaba completamente ocupado por los aluminios. En la figura \ref{fig:aluminios} se puede observar la frecuencia obtenida con cada aluminio.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{aluminios.png}
+  \caption{Voltaje de salida del circuito con ambas coronas cilíndricas de aluminio.}
+  \label{fig:aluminios}
+\end{figure}
+
+Se puede apreciar que las señales para ambos cilindros de aluminio no presentan diferencias significativas. Por lo tanto, no se tuvo en cuenta ni la masa ni el volumen de los materiales utilizados a lo largo del experimento.
+
+Al introducir materiales como: oro, plata, cobre, aluminio y bronce, y tomar la frecuencia de salida del circuito, se obtuvo la figura \ref{fig:metales}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{metales.png}
+  \caption{Voltaje de salida del circuito al introducir distintos metales no ferrosos.}
+  \label{fig:metales}
+\end{figure}
+
+Lo primero que uno debe observar al analizar la figura \ref{fig:metales} es la curva azul de ``Datos Vacío'', la cual corresponde a la medición del voltaje del solenoide sin ningún material no ferromagnético dentro. Luego se aprecian cinco sinusoidales de distintos colores, cada una correspondiente a un metal distinto. La roja al cobre, la negra al bronce, la amarilla al oro, la celeste a la plata y el gris al aluminio. Es notable que la amplitud de las curvas sinusoidales es menor al agregar cualquier metal no ferroso al circuito; por lo tanto, el detector de metales no ferromagnéticos funciona correctamente. En particular, el aluminio no solo decrece en cuanto a su amplitud, sino que también aumenta su frecuencia. Suponemos que esto ocurre para todos los materiales, lo que ocurre con el aluminio es que genera una mayor variación de la señal de salida respecto a los otros materiales, es por esto que la variación en el período es más evidente.
+
+Otro de los objetivos propuestos fue el analizar si se puede distinguir el tipo de metal en base a la señal recibida. Exceptuando el caso del aluminio, se descartó esta idea ya que la diferencia de amplitudes entre las señales con metales no ferrosos incluidos es indistinguible.
+
+Además, se reemplazó el diodo del circuito mezclador por un diodo LED para conseguir tener un detector sin tener que analizar la señal de salida del circuito. Dicho LED se encendía al introducir un metal no ferroso en el solenoide y se apagaba al quitarlo.
+
+\section{Conclusiones}
+
+Este experimento demostró exitosamente la detección de metales no ferromagnéticos (como cobre, aluminio, bronce, oro y plata) mediante corrientes de Foucault y un circuito resonante Colpitts. La variación en la frecuencia de oscilación no depende significativamente de la masa o volumen del material. Esto se obtuvo al comparar las señales de salida con dos cilindros de aluminio de masas notablemente distintas (5.83 gr. y 62.9 gr.) (Figura \ref{fig:aluminios}). Todos los metales no ferromagnéticos probados redujeron la amplitud de la señal de salida (Figura \ref{fig:metales}), confirmando que el circuito detecta su presencia. También se consiguió responder a la hipótesis acerca de si mediante el análisis sería posible distinguir entre los distintos materiales utilizados. El resultado fue que, exceptuando el aluminio, las señales de la mayoría de los materiales no presentaron diferencias significativas tanto en su frecuencia como en amplitud como para ser distinguibles. Por último se reemplazó el diodo del mezclador por un diodo LED, que permitió una detección visual e inmediata al introducir cualquier metal no ferroso.
+
+\section{Bibliografía}
+
+\begin{thebibliography}{9}
+\bibitem{kraftmakher} Metal detection and the Theremin in the classroom. Yaakov Kraftmakher Bar-Ilan University, 2004.
+\end{thebibliography}
+
+\end{document}

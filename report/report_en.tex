@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage[hang,small,labelfont=bf,up]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{siunitx}
+\graphicspath{{../figures/}}
+\linespread{1.05}
+
+\title{\textbf{Detection of non-ferromagnetic metals with eddy currents}}
+\author{Francisco Maresca, Santino Viviani and Lucas Virzi\\[1mm]
+\small Laboratorio 4 --- B.Sc. in Physics, FCEN, Universidad de Buenos Aires}
+\date{July 2025 \quad\textbullet\quad revised version, December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We built a detector of non-ferromagnetic metals based on a Colpitts oscillator whose coil acts as the sensor, followed by a mixer and a low-pass filter. When a metal enters the coil, eddy currents reduce its effective inductance, which raises the oscillator frequency and lowers its amplitude. With the coil empty the oscillator runs at \SI{31.6}{kHz}; aluminium pieces covering about a third of the coil raise the frequency by about 20\,\%, and copper and brass cylinders and a gold ring by 2.6 to 3.8\,\%. A model of eddy currents in cylinders explains why the mass of the aluminium does not matter and why the metals cannot be told apart at this frequency: the skin depth (0.4 to \SI{0.8}{mm}) is much smaller than the samples, which behave as perfect conductors. At 0.5 to \SI{2}{kHz}, or by also measuring the loss, the metals could be told apart.
+\end{abstract}
+
+\paragraph{About this version.} This report is a 2026 revision of the original 2025 report, which is kept in the repository under \nolinkurl{report/original_2025/} (in Spanish). The raw data were not preserved; frequencies and amplitudes were obtained by fitting sines to the curves digitized from the original figures. A model of the eddy currents was added (section~\ref{sec:model}). A Spanish version of this report is available in \nolinkurl{report/informe.pdf}.
+
+\section{Introduction}
+
+Ferromagnetic metals are easy to detect because they change the field of a coil strongly. Non-ferromagnetic ones (copper, aluminium, brass, gold, silver) need a different approach: in an alternating magnetic field, by Faraday's law, eddy currents are induced in them, which create an opposing field and expel the field from their interior. If the sample is inside a coil, the coil's effective inductance decreases; if the coil is part of an LC oscillator, its frequency increases~\cite{kraftmakher}.
+
+The field penetrates the metal down to the skin depth
+\begin{equation}
+  \delta = \sqrt{\frac{2\rho}{\omega\mu_0}},
+\end{equation}
+where $\rho$ is the resistivity and $\omega$ the angular frequency. For a cylinder of radius $a$ in a uniform axial field, the effective relative permeability is~\cite{landau}
+\begin{equation}
+  \mu_{eff} = \frac{2J_1(ka)}{ka\,J_0(ka)}, \qquad k = \frac{1-i}{\delta},
+\end{equation}
+which tends to 1 when $\delta \gg a$ and to 0 when $\delta \ll a$. If the sample covers a fraction $\eta$ of the coil's cross-section, the inductance becomes $L = L_0\,[1 + \eta(\mu_{eff} - 1)]$. The real part of $\mu_{eff}$ changes the frequency and the imaginary part is the power dissipated in the metal, which lowers the amplitude.
+
+The goal was to build the detector, characterize its stages and study whether the amount of material and the type of metal affect the signal.
+
+\section{Experimental setup}
+
+The oscillator (figure~\ref{fig:oscillator}) is a Colpitts: the network $R_v = \SI{608}{\Omega}$, $C_1 = \SI{220}{nF}$, $L = \SI{2.9}{mH}$ (nominal), $C_2 = \SI{47}{nF}$ and $R_3 = \SI{1}{k\Omega}$ provides a 180° phase shift, and an inverting amplifier built with a TL081 ($R_2 = \SI{5.6}{k\Omega}$) provides the other 180° and makes up for the losses. Two anti-parallel diodes in the feedback path limit the gain. The supply is $\pm\SI{15}{V}$. The coil, \SI{4}{cm} long, is the sensor.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\linewidth]{circuit_oscillator_en.png}
+  \caption{Colpitts oscillator. The coil $L$ is the sensor.}
+  \label{fig:oscillator}
+\end{figure}
+
+The oscillator signal is added, through \SI{1}{k\Omega} resistors, to a \SI{1}{MHz}, \SI{1}{Vpp} sine from a function generator (figure~\ref{fig:mixer}). A 1N4148 diode cuts the negative half and a second-order low-pass filter (\SI{1}{k\Omega}--\SI{220}{nF} and \SI{2.2}{k\Omega}--\SI{100}{nF}) keeps the slow part of the signal, which can be sent to a speaker. Replacing the diode with an LED gives a visual detector.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\linewidth]{circuit_mixer_filter_en.png}
+  \caption{Mixer and low-pass filter.}
+  \label{fig:mixer}
+\end{figure}
+
+We measured the voltage across the coil with an oscilloscope with the coil empty, with two cylindrical aluminium pieces \SI{8}{cm} long (one hollow, \SI{5.83}{g}, and one filled, \SI{62.9}{g}), and with copper and brass cylinders, a gold ring and a silver chain.
+
+\section{Results}
+
+Figure~\ref{fig:signals} shows the voltage across the coil for each sample, and table~\ref{tab:results} the frequencies and amplitudes obtained by fitting a sine to each curve. The hollow aluminium piece appears in two figures of the original report and both give the same frequency to within 0.1\,\%.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{coil_signal_by_sample.png}
+  \caption{Voltage across the coil with each sample, redrawn from the digitized curves.}
+  \label{fig:signals}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Sample & Frequency (kHz) & Change & Amplitude ratio \\
+\midrule
+Empty coil & 31.64 & & 1.00 \\
+Copper cylinder & 32.46 & $+2.6\,\%$ & 0.87 \\
+Gold ring & 32.53 & $+2.8\,\%$ & 0.77 \\
+Brass cylinder & 32.83 & $+3.8\,\%$ & 0.80 \\
+Silver chain & 30.71 & $-2.9\,\%$ & 0.62 \\
+Aluminium, hollow & 37.92 & $+19.9\,\%$ & 0.44 \\
+Aluminium, filled & 37.46 & $+18.4\,\%$ & 0.53 \\
+\bottomrule
+\end{tabular}
+\caption{Frequency and amplitude of the voltage across the coil for each sample.}
+\label{tab:results}
+\end{table}
+
+Every sample lowers the amplitude, which is what makes detection possible. Aluminium also raises the frequency by about 20\,\%, while the other samples change it by only a few percent. The two aluminium pieces, of very different masses, give practically the same signal. With an LED instead of the mixer diode, the LED turned on when any metal was inserted and off when it was removed.
+
+\section{Eddy-current model (2026)}
+\label{sec:model}
+
+The code of the model and the full analysis are in the repository (\nolinkurl{src/eddy_model.py} and \nolinkurl{notebooks/analysis.ipynb}).
+
+\paragraph{The oscillator.} With the nominal components the circuit should oscillate at about \SI{15}{kHz}, but every measurement shows \SI{31.6}{kHz}. The coil behaves as an inductance of about \SI{0.66}{mH} (or the capacitors were smaller than nominal). The model uses that value, calibrated with the empty coil; with it, it predicts a coil voltage of \SI{4.0}{V}, close to the measured \SI{3.5}{V}.
+
+\paragraph{Why the metals cannot be told apart.} At \SI{31.6}{kHz} the skin depth is \SI{0.36}{mm} for silver, \SI{0.37}{mm} for copper, \SI{0.44}{mm} for gold, \SI{0.46}{mm} for aluminium and about \SI{0.75}{mm} for brass. All the samples are much thicker, so all behave almost as perfect conductors and the effect depends on the fraction of the coil they block, not on the metal (figure~\ref{fig:response}). The curves separate below a few kHz: for \SI{5}{mm} cylinders, the loss peaks at about \SI{0.5}{kHz} for silver and copper, \SI{0.8}{kHz} for gold and aluminium and \SI{2.3}{kHz} for brass. A detector working at those frequencies, or measuring the loss as well as the frequency, could tell the metals apart.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{eddy_response_vs_frequency.png}
+  \caption{Fraction of the field expelled (left) and loss (right) for \SI{5}{mm}-radius cylinders of each metal, as a function of frequency. The dashed line marks the detector frequency.}
+  \label{fig:response}
+\end{figure}
+
+\paragraph{Why the mass does not matter.} The frequency increase of the aluminium is reproduced with $\eta \approx 0.30$. From the masses and the length, the filled piece has a radius of about \SI{9.6}{mm}; if the hollow one has the same outside, its wall is about \SI{0.45}{mm} thick, of the order of $\delta$. Even so, a thin tube keeps the field out almost as well as a solid cylinder (figure~\ref{fig:tube}), which explains why the mass does not matter. The model even reproduces the small difference between the two pieces (37.9 against \SI{37.5}{kHz}), although with these approximations that agreement may be partly accidental. It underestimates the drop in amplitude, however: it predicts about \SI{3.3}{V} against the measured 1.6--\SI{1.9}{V}, probably because it does not include the saturation of the op-amp.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{hollow_vs_filled.png}
+  \caption{Fraction of the field kept out by an aluminium tube of \SI{9.6}{mm} radius at \SI{31.6}{kHz}, as a function of wall thickness. The dot marks the hollow piece; the dashed line, a solid cylinder.}
+  \label{fig:tube}
+\end{figure}
+
+\paragraph{The small samples.} Copper, brass and gold raise the frequency by 2.6 to 3.8\,\%, equivalent to blocking 5 to 7\,\% of the coil: these samples were much smaller than the aluminium. The silver chain lowers the frequency, which eddy currents cannot do; a steel part (for example, the spring in the clasp) would explain it, but this could not be checked.
+
+\section{Conclusions}
+
+We built a working detector of non-ferromagnetic metals: every sample lowers the oscillator amplitude, and the LED version gives an immediate visual detection. Aluminium, whose pieces blocked about a third of the coil, raises the frequency by about 20\,\%, and the smaller samples by 2.6 to 3.8\,\%. An eddy-current model explains the two main observations: at \SI{31.6}{kHz} the skin depth is much smaller than the samples, so the mass does not matter and the metals behave as perfect, indistinguishable conductors. To tell them apart one would need to work at 0.5 to \SI{2}{kHz} or to measure the loss in the metal as well.
+
+\begin{thebibliography}{9}
+\bibitem{kraftmakher} Y. Kraftmakher, \emph{Metal detection and the Theremin in the classroom}, Bar-Ilan University (2004).
+\bibitem{landau} L. D. Landau and E. M. Lifshitz, \emph{Electrodynamics of Continuous Media}, 2nd ed., Pergamon (1984).
+\end{thebibliography}
+
+\end{document}
