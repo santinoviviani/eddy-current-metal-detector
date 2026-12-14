@@ -24,7 +24,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent Se construyó un detector de metales no ferromagnéticos basado en un oscilador Colpitts cuya bobina actúa como sensor, seguido de un mezclador y un filtro pasabajos. Al introducir un metal en la bobina, las corrientes de Foucault reducen su inductancia efectiva, lo que aumenta la frecuencia del oscilador y disminuye su amplitud. Con la bobina vacía el oscilador trabaja a \SI{31,6}{kHz}; piezas de aluminio que tapan alrededor de un tercio de la bobina suben la frecuencia cerca de un 20\,\%, y cilindros de cobre y bronce y un anillo de oro, entre un 2,6 y un 3,8\,\%. Un modelo de corrientes de Foucault en cilindros explica por qué la masa del aluminio no influye y por qué los metales no pueden distinguirse a esta frecuencia: la profundidad de penetración (0,4 a \SI{0,8}{mm}) es mucho menor que las muestras, que se comportan como conductores perfectos. A frecuencias de 0,5 a \SI{2}{kHz}, o midiendo también la pérdida, los metales podrían distinguirse.
+\noindent Se construyó un detector de metales no ferromagnéticos basado en un oscilador Colpitts cuya bobina actúa como sensor, seguido de un mezclador y un filtro pasabajos. Al introducir un metal en la bobina, las corrientes de Foucault reducen su inductancia efectiva, lo que aumenta la frecuencia del oscilador y disminuye su amplitud. Con la bobina vacía el oscilador trabaja a \SI{31,6}{kHz}; piezas de aluminio que tapan alrededor de un tercio de la bobina suben la frecuencia cerca de un 20\,\%, y cilindros de cobre y bronce y una lapicera de oro, entre un 2,6 y un 3,8\,\%. Un modelo de corrientes de Foucault en cilindros explica por qué la masa del aluminio no influye y por qué los metales no pueden distinguirse a esta frecuencia: la profundidad de penetración (0,4 a \SI{0,8}{mm}) es mucho menor que las muestras, que se comportan como conductores perfectos. A frecuencias de 0,5 a \SI{2}{kHz}, o midiendo también la pérdida, los metales podrían distinguirse.
 \end{abstract}
 
 \paragraph{Nota sobre esta versión.} Este informe es una revisión, hecha en 2026, del informe original de 2025, que se conserva en el repositorio en \nolinkurl{report/original_2025/}. Los datos crudos no se conservaron; las frecuencias y amplitudes se obtuvieron ajustando senoidales a las curvas digitalizadas de las figuras originales. Se agregó un modelo de las corrientes de Foucault (sección~\ref{sec:modelo}). Hay una versión en inglés de este informe en \nolinkurl{report/report_en.pdf}.
@@ -66,7 +66,7 @@ La señal del oscilador se suma, mediante resistencias de \SI{1}{k\Omega}, con u
   \label{fig:mezclador}
 \end{figure}
 
-Se midió con un osciloscopio la tensión sobre la bobina con la bobina vacía, con dos piezas cilíndricas de aluminio de \SI{8}{cm} de largo (una hueca, de \SI{5,83}{g}, y otra rellena, de \SI{62,9}{g}) y con cilindros de cobre y bronce, un anillo de oro y una cadena de plata.
+Se midió con un osciloscopio la tensión sobre la bobina con la bobina vacía, con dos piezas cilíndricas de aluminio de \SI{8}{cm} de largo (una hueca, de \SI{5,83}{g}, y otra rellena, de \SI{62,9}{g}) y con cilindros de cobre y bronce, una lapicera de oro y una cadena de plata de cuello.
 
 \section{Resultados}
 
@@ -87,7 +87,7 @@ Muestra & Frecuencia (kHz) & Cambio & Amplitud relativa \\
 \midrule
 Bobina vacía & 31,64 & & 1,00 \\
 Cilindro de cobre & 32,46 & $+2{,}6\,\%$ & 0,87 \\
-Anillo de oro & 32,53 & $+2{,}8\,\%$ & 0,77 \\
+Lapicera de oro & 32,53 & $+2{,}8\,\%$ & 0,77 \\
 Cilindro de bronce & 32,83 & $+3{,}8\,\%$ & 0,80 \\
 Cadena de plata & 30,71 & $-2{,}9\,\%$ & 0,62 \\
 Aluminio hueco & 37,92 & $+19{,}9\,\%$ & 0,44 \\
@@ -105,7 +105,7 @@ Todas las muestras reducen la amplitud, lo que permite detectarlas. El aluminio 
 
 El código del modelo y el análisis completo están en el repositorio (\nolinkurl{src/eddy_model.py} y \nolinkurl{notebooks/analysis.ipynb}); las figuras de esta sección están en inglés.
 
-\paragraph{El oscilador.} Con los componentes nominales, el circuito debería oscilar a unos \SI{15}{kHz}, pero todas las mediciones muestran \SI{31,6}{kHz}. La bobina se comporta como una inductancia de unos \SI{0,66}{mH} (o los capacitores eran menores que su valor nominal). El modelo usa ese valor, calibrado con la bobina vacía; con él predice una tensión sobre la bobina de \SI{4,0}{V}, cerca de los \SI{3,5}{V} medidos.
+\paragraph{El oscilador.} Con los componentes nominales, el circuito debería oscilar a unos \SI{15}{kHz}, pero todas las mediciones muestran \SI{31,6}{kHz}. La bobina, marcada como de \SI{2,9}{mH}, se comporta como una inductancia de unos \SI{0,66}{mH} (o los capacitores eran menores que su valor nominal). El modelo usa ese valor, calibrado con la bobina vacía; con él predice una tensión sobre la bobina de \SI{4,0}{V}, cerca de los \SI{3,5}{V} medidos.
 
 \paragraph{Por qué no se distinguen los metales.} A \SI{31,6}{kHz}, la profundidad de penetración es de \SI{0,36}{mm} para la plata, \SI{0,37}{mm} para el cobre, \SI{0,44}{mm} para el oro, \SI{0,46}{mm} para el aluminio y unos \SI{0,75}{mm} para el bronce. Todas las muestras son mucho más gruesas, de modo que todas se comportan casi como conductores perfectos y el efecto depende de qué fracción de la bobina tapan, no del metal (figura~\ref{fig:respuesta}). Las curvas se separan por debajo de unos pocos kHz: para cilindros de \SI{5}{mm}, la pérdida es máxima a unos \SI{0,5}{kHz} para plata y cobre, \SI{0,8}{kHz} para oro y aluminio y \SI{2,3}{kHz} para el bronce. Un detector que trabajara a esas frecuencias, o que midiera la pérdida además de la frecuencia, podría distinguir los metales.
 
@@ -125,7 +125,7 @@ El código del modelo y el análisis completo están en el repositorio (\nolinku
   \label{fig:tubo}
 \end{figure}
 
-\paragraph{Las muestras pequeñas.} El cobre, el bronce y el oro suben la frecuencia entre 2,6 y 3,8\,\%, lo que equivale a tapar entre el 5 y el 7\,\% de la bobina: eran muestras mucho más chicas que el aluminio. La cadena de plata baja la frecuencia, algo que las corrientes de Foucault no pueden producir; una pieza de acero (por ejemplo, el resorte del broche) lo explicaría, pero no pudo comprobarse.
+\paragraph{Las muestras pequeñas.} El cobre, el bronce y el oro suben la frecuencia entre 2,6 y 3,8\,\%, lo que equivale a tapar entre el 5 y el 7\,\% de la bobina: eran muestras mucho más chicas que el aluminio. En la lapicera, el oro probablemente sea solo una capa delgada sobre otro metal, mucho más fina que $\delta$, por lo que la bobina responde sobre todo al metal de abajo. La cadena de plata baja la frecuencia, algo que las corrientes de Foucault no pueden producir; una pieza de acero (por ejemplo, el resorte del broche) lo explicaría, pero no pudo comprobarse.
 
 \section{Conclusiones}
 

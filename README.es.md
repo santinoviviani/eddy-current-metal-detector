@@ -4,7 +4,7 @@
 
 Un detector de metales común encuentra el hierro con facilidad porque el hierro es magnético. El cobre, el aluminio, el oro o la plata no lo son, así que hace falta otro truco: un campo magnético alterno induce en ellos corrientes de Foucault, y esas corrientes empujan el campo fuera del metal. Si el campo es el de una bobina, su inductancia baja, y si esa bobina forma parte de un oscilador, su frecuencia sube.
 
-En este proyecto de laboratorio armamos un detector basado en ese principio: un oscilador Colpitts cuya bobina es el sensor, seguido de un mezclador y un filtro pasabajos. Lo probamos con cilindros de aluminio, cobre y bronce, un anillo de oro y una cadena de plata, y también armamos una versión en la que un LED se prende cuando entra un metal en la bobina.
+En este proyecto de laboratorio armamos un detector basado en ese principio: un oscilador Colpitts cuya bobina es el sensor, seguido de un mezclador y un filtro pasabajos. Lo probamos con cilindros de aluminio, cobre y bronce, una lapicera de oro y una cadenita de plata de las que se usan en el cuello, y también armamos una versión en la que un LED se prende cuando entra un metal en la bobina.
 
 El experimento fue parte de *Laboratorio 4* (Licenciatura en Ciencias Físicas, Universidad de Buenos Aires) en julio de 2025, y lo hice junto con Francisco Maresca y Lucas Virzi; trabajamos los tres en todas las etapas. En 2026 lo retomé: medí la frecuencia y la amplitud para cada muestra a partir de las figuras del informe y escribí un modelo de las corrientes de Foucault en las muestras. En resumen, el modelo explica las dos observaciones principales del informe, que la masa del aluminio no influía y que no se podían distinguir los metales, y muestra qué haría falta para distinguirlos ([ver más abajo](#revisión-del-proyecto-en-2026)).
 
@@ -32,7 +32,7 @@ Todas las muestras bajaron la amplitud, y eso es lo que hacía funcionar al dete
 |---|---|---|---|
 | Bobina vacía | 31,64 kHz | | 1,00 |
 | Cilindro de cobre | 32,46 kHz | +2,6 % | 0,87 |
-| Anillo de oro | 32,53 kHz | +2,8 % | 0,77 |
+| Lapicera de oro | 32,53 kHz | +2,8 % | 0,77 |
 | Cilindro de bronce | 32,83 kHz | +3,8 % | 0,80 |
 | Cadena de plata | 30,71 kHz | −2,9 % | 0,62 |
 | Aluminio hueco | 37,92 kHz | +19,9 % | 0,44 |
@@ -64,18 +64,18 @@ El modelo reproduce el salto del 20 % del aluminio con un solo parámetro, $\eta
 
 Por eso la masa no importaba. El modelo incluso da la pequeña diferencia entre las dos piezas (37,9 contra 37,5 kHz) con el signo correcto, aunque con tantas aproximaciones eso puede ser en parte suerte. Lo que no explica es toda la caída de amplitud: predice unos 3,3 V y medimos entre 1,6 y 1,9 V.
 
-Las otras muestras subieron la frecuencia entre 2,6 y 3,8 %, lo que equivale a tapar solo entre el 5 y el 7 % de la bobina: simplemente eran mucho más chicas. La excepción es la cadena de plata, que *bajó* la frecuencia, algo que las corrientes de Foucault no pueden hacer, porque siempre reducen la inductancia. Una pieza chica de acero, como el resorte del broche, lo explicaría, pero ya no lo puedo comprobar.
+Las otras muestras subieron la frecuencia entre 2,6 y 3,8 %, lo que equivale a tapar solo entre el 5 y el 7 % de la bobina: simplemente eran mucho más chicas. En el caso de la lapicera, el oro probablemente sea solo una capa fina sobre otro metal; esa capa es mucho más delgada que la profundidad de penetración, así que la bobina ve sobre todo el metal de abajo. La excepción es la cadena de plata, que *bajó* la frecuencia, algo que las corrientes de Foucault no pueden hacer, porque siempre reducen la inductancia. Una pieza chica de acero, como el resorte del broche, lo explicaría, pero ya no lo puedo comprobar.
 
 ### Un cabo suelto en el oscilador
 
-Con los componentes nominales, el circuito debería oscilar a unos 15 kHz, pero todas las figuras del informe muestran 31,6 kHz. La bobina debía tener unos 0,66 mH y no los 2,9 mH que anotamos, o los capacitores eran menores que su valor nominal. El modelo usa 0,66 mH, calibrado con la bobina vacía; para los cambios relativos solo necesita que ese valor sea el correcto.
+Con los componentes nominales, el circuito debería oscilar a unos 15 kHz, pero todas las figuras del informe muestran 31,6 kHz. La bobina debía tener unos 0,66 mH y no los 2,9 mH que tenía marcados, o los capacitores eran menores que su valor nominal. El modelo usa 0,66 mH, calibrado con la bobina vacía; para los cambios relativos solo necesita que ese valor sea el correcto.
 
 El informe revisado, en [español](report/informe.pdf) y en [inglés](report/report_en.pdf), incluye este análisis. El [informe original de 2025](report/original_2025/informe_original_2025.pdf) se conserva tal como se entregó.
 
 ## Limitaciones
 
 - No hay datos crudos; todo sale de curvas digitalizadas de las figuras del informe.
-- No se registraron los tamaños de los cilindros de cobre y bronce, del anillo de oro ni de la cadena de plata, así que el modelo solo puede decir qué fracción de la bobina tapaba cada uno.
+- No se registraron los tamaños de los cilindros de cobre y bronce, de la lapicera de oro ni de la cadena de plata, así que el modelo solo puede decir qué fracción de la bobina tapaba cada uno.
 - La pared de la pieza hueca de aluminio se infiere de su masa, suponiendo el mismo radio exterior que la rellena.
 - El modelo trata las muestras como cilindros largos en un campo uniforme y no incluye la saturación del operacional, que probablemente explica por qué subestima la caída de amplitud.
 

@@ -4,7 +4,7 @@
 
 A common metal detector finds iron easily because iron is magnetic. Copper, aluminium, gold or silver are not, so they need a different trick: an alternating magnetic field induces eddy currents in them, and those currents push the field back out of the metal. If the field is the one inside a coil, the coil's inductance drops, and if that coil is part of an oscillator, its frequency goes up.
 
-In this lab project we built a detector on that principle: a Colpitts oscillator whose coil is the sensor, followed by a mixer and a low-pass filter. We tried it with aluminium, copper and brass cylinders, a gold ring and a silver chain, and we also built a version in which an LED lights up when a metal goes into the coil.
+In this lab project we built a detector on that principle: a Colpitts oscillator whose coil is the sensor, followed by a mixer and a low-pass filter. We tried it with aluminium, copper and brass cylinders, a gold pen and a silver neck chain, and we also built a version in which an LED lights up when a metal goes into the coil.
 
 The experiment was part of *Laboratorio 4* (B.Sc. in Physics, Universidad de Buenos Aires) in July 2025, and I did it together with Francisco Maresca and Lucas Virzi; the three of us shared every part of the work. In 2026 I came back to it: I measured the frequency and amplitude for every sample from the report figures and wrote a model of the eddy currents in the samples. In short, the model explains both of the report's main observations, that the mass of the aluminium did not matter and that the metals could not be told apart, and shows what it would take to tell them apart ([see below](#revisiting-the-project-in-2026)).
 
@@ -32,7 +32,7 @@ Every sample lowered the amplitude, and that is what made the detector work. Alu
 |---|---|---|---|
 | Empty coil | 31.64 kHz | | 1.00 |
 | Copper cylinder | 32.46 kHz | +2.6% | 0.87 |
-| Gold ring | 32.53 kHz | +2.8% | 0.77 |
+| Gold pen | 32.53 kHz | +2.8% | 0.77 |
 | Brass cylinder | 32.83 kHz | +3.8% | 0.80 |
 | Silver chain | 30.71 kHz | −2.9% | 0.62 |
 | Aluminium, hollow | 37.92 kHz | +19.9% | 0.44 |
@@ -64,18 +64,18 @@ The model reproduces the aluminium's 20% jump with a single parameter, $\eta \ap
 
 That is why the mass didn't matter. The model even gives the small difference between the two pieces (37.9 against 37.5 kHz) with the right sign, though with this many approximations that may be partly luck. It does not explain the whole drop in amplitude: it predicts about 3.3 V and we measured 1.6–1.9 V.
 
-The other samples raised the frequency by 2.6–3.8%, which corresponds to blocking only 5–7% of the coil: they were simply much smaller. The silver chain is the exception: it *lowered* the frequency, something eddy currents can't do, since they always reduce the inductance. A small steel part, such as the spring in the clasp, would explain it, but I can't check that now.
+The other samples raised the frequency by 2.6–3.8%, which corresponds to blocking only 5–7% of the coil: they were simply much smaller. In the case of the gold pen, the gold is probably only a thin layer over another metal; that layer is much thinner than the skin depth, so the coil mostly sees the metal underneath. The silver chain is the exception: it *lowered* the frequency, something eddy currents can't do, since they always reduce the inductance. A small steel part, such as the spring in the clasp, would explain it, but I can't check that now.
 
 ### A loose end in the oscillator
 
-With the nominal components, the circuit should oscillate at about 15 kHz, but every figure of the report shows 31.6 kHz. The coil must have been about 0.66 mH rather than the 2.9 mH we wrote down, or the capacitors smaller than their nominal values. The model uses 0.66 mH, calibrated with the empty coil; it only needs that value to be right for the relative changes.
+With the nominal components, the circuit should oscillate at about 15 kHz, but every figure of the report shows 31.6 kHz. The coil must have been about 0.66 mH rather than the 2.9 mH marked on it, or the capacitors smaller than their nominal values. The model uses 0.66 mH, calibrated with the empty coil; it only needs that value to be right for the relative changes.
 
 The revised report, in [English](report/report_en.pdf) and [Spanish](report/informe.pdf), includes this analysis. The [original 2025 report](report/original_2025/informe_original_2025.pdf) is kept as it was submitted.
 
 ## Limitations
 
 - There are no raw data; everything comes from curves digitized from the report figures.
-- The sizes of the copper and brass cylinders, the gold ring and the silver chain were not recorded, so the model can only say what fraction of the coil each one blocked.
+- The sizes of the copper and brass cylinders, the gold pen and the silver chain were not recorded, so the model can only say what fraction of the coil each one blocked.
 - The wall of the hollow aluminium piece is inferred from its mass, assuming the same outside radius as the filled one.
 - The model treats the samples as long cylinders in a uniform field and does not include the saturation of the op-amp, which probably explains why it underestimates the drop in amplitude.
 

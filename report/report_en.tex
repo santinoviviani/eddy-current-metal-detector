@@ -23,7 +23,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent We built a detector of non-ferromagnetic metals based on a Colpitts oscillator whose coil acts as the sensor, followed by a mixer and a low-pass filter. When a metal enters the coil, eddy currents reduce its effective inductance, which raises the oscillator frequency and lowers its amplitude. With the coil empty the oscillator runs at \SI{31.6}{kHz}; aluminium pieces covering about a third of the coil raise the frequency by about 20\,\%, and copper and brass cylinders and a gold ring by 2.6 to 3.8\,\%. A model of eddy currents in cylinders explains why the mass of the aluminium does not matter and why the metals cannot be told apart at this frequency: the skin depth (0.4 to \SI{0.8}{mm}) is much smaller than the samples, which behave as perfect conductors. At 0.5 to \SI{2}{kHz}, or by also measuring the loss, the metals could be told apart.
+\noindent We built a detector of non-ferromagnetic metals based on a Colpitts oscillator whose coil acts as the sensor, followed by a mixer and a low-pass filter. When a metal enters the coil, eddy currents reduce its effective inductance, which raises the oscillator frequency and lowers its amplitude. With the coil empty the oscillator runs at \SI{31.6}{kHz}; aluminium pieces covering about a third of the coil raise the frequency by about 20\,\%, and copper and brass cylinders and a gold pen by 2.6 to 3.8\,\%. A model of eddy currents in cylinders explains why the mass of the aluminium does not matter and why the metals cannot be told apart at this frequency: the skin depth (0.4 to \SI{0.8}{mm}) is much smaller than the samples, which behave as perfect conductors. At 0.5 to \SI{2}{kHz}, or by also measuring the loss, the metals could be told apart.
 \end{abstract}
 
 \paragraph{About this version.} This report is a 2026 revision of the original 2025 report, which is kept in the repository under \nolinkurl{report/original_2025/} (in Spanish). The raw data were not preserved; frequencies and amplitudes were obtained by fitting sines to the curves digitized from the original figures. A model of the eddy currents was added (section~\ref{sec:model}). A Spanish version of this report is available in \nolinkurl{report/informe.pdf}.
@@ -64,7 +64,7 @@ The oscillator signal is added, through \SI{1}{k\Omega} resistors, to a \SI{1}{M
   \label{fig:mixer}
 \end{figure}
 
-We measured the voltage across the coil with an oscilloscope with the coil empty, with two cylindrical aluminium pieces \SI{8}{cm} long (one hollow, \SI{5.83}{g}, and one filled, \SI{62.9}{g}), and with copper and brass cylinders, a gold ring and a silver chain.
+We measured the voltage across the coil with an oscilloscope with the coil empty, with two cylindrical aluminium pieces \SI{8}{cm} long (one hollow, \SI{5.83}{g}, and one filled, \SI{62.9}{g}), and with copper and brass cylinders, a gold pen and a silver neck chain.
 
 \section{Results}
 
@@ -85,7 +85,7 @@ Sample & Frequency (kHz) & Change & Amplitude ratio \\
 \midrule
 Empty coil & 31.64 & & 1.00 \\
 Copper cylinder & 32.46 & $+2.6\,\%$ & 0.87 \\
-Gold ring & 32.53 & $+2.8\,\%$ & 0.77 \\
+Gold pen & 32.53 & $+2.8\,\%$ & 0.77 \\
 Brass cylinder & 32.83 & $+3.8\,\%$ & 0.80 \\
 Silver chain & 30.71 & $-2.9\,\%$ & 0.62 \\
 Aluminium, hollow & 37.92 & $+19.9\,\%$ & 0.44 \\
@@ -103,7 +103,7 @@ Every sample lowers the amplitude, which is what makes detection possible. Alumi
 
 The code of the model and the full analysis are in the repository (\nolinkurl{src/eddy_model.py} and \nolinkurl{notebooks/analysis.ipynb}).
 
-\paragraph{The oscillator.} With the nominal components the circuit should oscillate at about \SI{15}{kHz}, but every measurement shows \SI{31.6}{kHz}. The coil behaves as an inductance of about \SI{0.66}{mH} (or the capacitors were smaller than nominal). The model uses that value, calibrated with the empty coil; with it, it predicts a coil voltage of \SI{4.0}{V}, close to the measured \SI{3.5}{V}.
+\paragraph{The oscillator.} With the nominal components the circuit should oscillate at about \SI{15}{kHz}, but every measurement shows \SI{31.6}{kHz}. The coil, marked as \SI{2.9}{mH}, behaves as an inductance of about \SI{0.66}{mH} (or the capacitors were smaller than nominal). The model uses that value, calibrated with the empty coil; with it, it predicts a coil voltage of \SI{4.0}{V}, close to the measured \SI{3.5}{V}.
 
 \paragraph{Why the metals cannot be told apart.} At \SI{31.6}{kHz} the skin depth is \SI{0.36}{mm} for silver, \SI{0.37}{mm} for copper, \SI{0.44}{mm} for gold, \SI{0.46}{mm} for aluminium and about \SI{0.75}{mm} for brass. All the samples are much thicker, so all behave almost as perfect conductors and the effect depends on the fraction of the coil they block, not on the metal (figure~\ref{fig:response}). The curves separate below a few kHz: for \SI{5}{mm} cylinders, the loss peaks at about \SI{0.5}{kHz} for silver and copper, \SI{0.8}{kHz} for gold and aluminium and \SI{2.3}{kHz} for brass. A detector working at those frequencies, or measuring the loss as well as the frequency, could tell the metals apart.
 
@@ -123,7 +123,7 @@ The code of the model and the full analysis are in the repository (\nolinkurl{sr
   \label{fig:tube}
 \end{figure}
 
-\paragraph{The small samples.} Copper, brass and gold raise the frequency by 2.6 to 3.8\,\%, equivalent to blocking 5 to 7\,\% of the coil: these samples were much smaller than the aluminium. The silver chain lowers the frequency, which eddy currents cannot do; a steel part (for example, the spring in the clasp) would explain it, but this could not be checked.
+\paragraph{The small samples.} Copper, brass and gold raise the frequency by 2.6 to 3.8\,\%, equivalent to blocking 5 to 7\,\% of the coil: these samples were much smaller than the aluminium. In the pen, the gold is probably only a thin layer over another metal, much thinner than $\delta$, so the coil responds mostly to the metal underneath. The silver chain lowers the frequency, which eddy currents cannot do; a steel part (for example, the spring in the clasp) would explain it, but this could not be checked.
 
 \section{Conclusions}
 

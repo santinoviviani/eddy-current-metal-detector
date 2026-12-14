@@ -56,7 +56,7 @@ curve is fitted with a sine. The colours are the ones of the original figure."""
 code("""samples = {   # label: (file, colour in the original figure)
     "Empty coil": ("metals_empty", "#0000ff"),
     "Copper (cylinder)": ("metals_copper", "#ff0000"),
-    "Gold (ring)": ("metals_gold", "#ffa500"),
+    "Gold (pen)": ("metals_gold", "#ffa500"),
     "Brass (cylinder)": ("metals_brass", "#000000"),
     "Silver (chain)": ("metals_silver", "#348abd"),
     "Aluminium, hollow": ("metals_aluminium_hollow", "#808080"),
@@ -112,7 +112,7 @@ _, A_pred = osc.oscillate(lambda f: L0)
 print(f"Measured: {f0/1e3:.2f} kHz  ->  the coil behaves as L0 = {L0*1e3:.2f} mH")
 print(f"Predicted coil voltage with L0: {A_pred:.2f} V (measured {A0:.2f} V)")"""),
 md("""With the nominal values the circuit should oscillate at about 15 kHz, but every figure of
-the report shows 31.6 kHz. The coil must have been about 0.66 mH rather than 2.9 mH (or the
+the report shows 31.6 kHz. The coil must have been about 0.66 mH rather than the 2.9 mH marked on it (or the
 capacitors smaller than nominal). From here on the model uses $L_0 = 0.66$ mH, calibrated with
 the empty coil; with it, the predicted coil voltage (4.0 V) is close to the measured one
 (3.5 V)."""),
@@ -203,14 +203,15 @@ The model explains the frequency but not the whole drop in amplitude: it predict
 3.2 V, and the measurement gave 1.6–1.9 V. Something else reduced the amplitude, perhaps the
 way the op-amp saturates, which the model does not include."""),
 md("""## 5. The small samples"""),
-code("""for k in ["Copper (cylinder)", "Gold (ring)", "Brass (cylinder)", "Silver (chain)"]:
+code("""for k in ["Copper (cylinder)", "Gold (pen)", "Brass (cylinder)", "Silver (chain)"]:
     A, f, _ = fits[k]
     eta = equivalent_fill(f / f0)
     print(f"{k:20s}: frequency {100*(f/f0-1):+5.1f}%  -> equivalent fill {eta:+.3f}; "
           f"amplitude ratio {A/A0:.2f}")"""),
-md("""The copper and brass cylinders and the gold ring raise the frequency by 2.6–3.8 %, which
+md("""The copper and brass cylinders and the gold pen raise the frequency by 2.6–3.8 %, which
 corresponds to blocking only 5–7 % of the coil's cross-section: they were much smaller than
-the aluminium pieces. The silver chain lowers the frequency, something eddy currents cannot
+the aluminium pieces. The gold of the pen is probably only a thin layer over another metal,
+much thinner than the skin depth, so the coil mostly sees the metal underneath. The silver chain lowers the frequency, something eddy currents cannot
 do; a small steel part, such as the spring of the clasp, would explain it, but this cannot be
 checked. The chain also gives the largest amplitude drop among the small samples, consistent
 with thin wires of about the skin depth, where the loss is largest."""),
