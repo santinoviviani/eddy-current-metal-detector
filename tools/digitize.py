@@ -71,23 +71,6 @@ def despike(t, v, window=15, threshold=0.4):
     return t[keep], v[keep]
 
 
-def lowpass_points(src):
-    """lowpass_response_original.png: blue markers -> (frequency Hz, amplitude V)."""
-    img = load(src)
-    m = (img[..., 2] > 180) & (img[..., 0] < 80) & (img[..., 1] < 80)
-    m[20:140, 1900:2317] = False                       # legend
-    from scipy import ndimage
-    lab, n = ndimage.label(m)
-    pts = ndimage.center_of_mass(m, lab, range(1, n + 1))
-    pts = [(c, r) for r, c in pts if (lab == 0).sum() > 0]
-    sizes = ndimage.sum(m, lab, range(1, n + 1))
-    pts = [p for p, s in zip(pts, sizes) if s > 50]
-    f = lin([p[0] for p in pts], 248, 2221, 0, 20000)
-    v = lin([p[1] for p in pts], 306, 1326, 0.6, 0.2)
-    order = np.argsort(f)
-    return np.column_stack([f[order], v[order]])
-
-
 def main(src_dir, out_dir):
     src_dir, out_dir = Path(src_dir), Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -101,8 +84,6 @@ def main(src_dir, out_dir):
             t, v = despike(t, v)
             np.savetxt(out_dir / f"{fig}_{name}.csv", np.column_stack([t, v]), delimiter=",",
                        fmt="%.6g", header=note + "time_s,voltage_V", comments="")
-    np.savetxt(out_dir / "lowpass_response.csv", lowpass_points(src_dir / "lowpass_response_original.png"),
-               delimiter=",", fmt="%.5g", header=note + "frequency_Hz,amplitude_V", comments="")
     print("written to", out_dir)
 
 
