@@ -6,7 +6,7 @@ Un detector de metales común encuentra el hierro con facilidad porque el hierro
 
 En este proyecto de laboratorio armamos un detector basado en ese principio: un oscilador Colpitts cuya bobina es el sensor, seguido de un mezclador y un filtro pasabajos. Lo probamos con cilindros de aluminio, cobre y bronce, una lapicera de oro y una cadenita de plata de las que se usan en el cuello, y también armamos una versión en la que un LED se prende cuando entra un metal en la bobina.
 
-El experimento fue parte de *Laboratorio 4* (Licenciatura en Ciencias Físicas, Universidad de Buenos Aires) en julio de 2025, y lo hice junto con Francisco Maresca y Lucas Virzi; trabajamos los tres en todas las etapas. En 2026 lo retomé: medí la frecuencia y la amplitud para cada muestra a partir de las figuras del informe y escribí un modelo de las corrientes de Foucault en las muestras. En resumen, el modelo explica las dos observaciones principales del informe, que la masa del aluminio no influía y que no se podían distinguir los metales, y muestra qué haría falta para distinguirlos ([ver más abajo](#revisión-del-proyecto-en-2026)).
+El experimento fue parte de *Laboratorio 4* (Licenciatura en Ciencias Físicas, Universidad de Buenos Aires) en julio de 2025, y lo hice junto con Francisco Maresca y Lucas Virzi; trabajamos los tres en todas las etapas. En 2026 lo retomé: medí la frecuencia y la amplitud para cada muestra a partir de las figuras del informe y escribí un modelo de las corrientes de Foucault en las muestras. El modelo explica las dos observaciones principales del informe, que la masa del aluminio no influía y que no se podían distinguir los metales, y muestra qué haría falta para distinguirlos ([ver más abajo](#revisión-del-proyecto-en-2026)).
 
 ![Cambio de frecuencia y de amplitud del oscilador para cada muestra](figures/change_by_sample.png)
 
@@ -64,7 +64,7 @@ El modelo reproduce el salto del 20 % del aluminio con un solo parámetro, $\eta
 
 Por eso la masa no importaba. El modelo incluso da la pequeña diferencia entre las dos piezas (37,9 contra 37,5 kHz) con el signo correcto, aunque con tantas aproximaciones eso puede ser en parte suerte. Lo que no explica es toda la caída de amplitud: predice unos 3,3 V y medimos entre 1,6 y 1,9 V.
 
-Las otras muestras subieron la frecuencia entre 2,6 y 3,8 %, lo que equivale a tapar solo entre el 5 y el 7 % de la bobina: simplemente eran mucho más chicas. En el caso de la lapicera, el oro probablemente sea solo una capa fina sobre otro metal; esa capa es mucho más delgada que la profundidad de penetración, así que la bobina ve sobre todo el metal de abajo. La excepción es la cadena de plata, que *bajó* la frecuencia, algo que las corrientes de Foucault no pueden hacer, porque siempre reducen la inductancia. Una pieza chica de acero, como el resorte del broche, lo explicaría, pero ya no lo puedo comprobar.
+Las otras muestras subieron la frecuencia entre 2,6 y 3,8 %, lo que equivale a tapar solo entre el 5 y el 7 % de la bobina: eran mucho más chicas. En el caso de la lapicera, el oro probablemente sea solo una capa fina sobre otro metal; esa capa es mucho más delgada que la profundidad de penetración, así que la bobina ve sobre todo el metal de abajo. La excepción es la cadena de plata, que *bajó* la frecuencia, algo que las corrientes de Foucault no pueden hacer, porque siempre reducen la inductancia. Una pieza chica de acero, como el resorte del broche, lo explicaría, pero ya no lo puedo comprobar.
 
 ### Un cabo suelto en el oscilador
 

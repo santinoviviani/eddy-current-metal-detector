@@ -6,7 +6,7 @@ A common metal detector finds iron easily because iron is magnetic. Copper, alum
 
 In this lab project we built a detector on that principle: a Colpitts oscillator whose coil is the sensor, followed by a mixer and a low-pass filter. We tried it with aluminium, copper and brass cylinders, a gold pen and a silver neck chain, and we also built a version in which an LED lights up when a metal goes into the coil.
 
-The experiment was part of *Laboratorio 4* (B.Sc. in Physics, Universidad de Buenos Aires) in July 2025, and I did it together with Francisco Maresca and Lucas Virzi; the three of us shared every part of the work. In 2026 I came back to it: I measured the frequency and amplitude for every sample from the report figures and wrote a model of the eddy currents in the samples. In short, the model explains both of the report's main observations, that the mass of the aluminium did not matter and that the metals could not be told apart, and shows what it would take to tell them apart ([see below](#revisiting-the-project-in-2026)).
+The experiment was part of *Laboratorio 4* (B.Sc. in Physics, Universidad de Buenos Aires) in July 2025, and I did it together with Francisco Maresca and Lucas Virzi; the three of us shared every part of the work. In 2026 I came back to it: I measured the frequency and amplitude for every sample from the report figures and wrote a model of the eddy currents in the samples. The model explains both of the report's main observations, that the mass of the aluminium did not matter and that the metals could not be told apart, and shows what it would take to tell them apart ([see below](#revisiting-the-project-in-2026)).
 
 ![Change in frequency and amplitude of the oscillator for each sample](figures/change_by_sample.png)
 
@@ -64,7 +64,7 @@ The model reproduces the aluminium's 20% jump with a single parameter, $\eta \ap
 
 That is why the mass didn't matter. The model even gives the small difference between the two pieces (37.9 against 37.5 kHz) with the right sign, though with this many approximations that may be partly luck. It does not explain the whole drop in amplitude: it predicts about 3.3 V and we measured 1.6–1.9 V.
 
-The other samples raised the frequency by 2.6–3.8%, which corresponds to blocking only 5–7% of the coil: they were simply much smaller. In the case of the gold pen, the gold is probably only a thin layer over another metal; that layer is much thinner than the skin depth, so the coil mostly sees the metal underneath. The silver chain is the exception: it *lowered* the frequency, something eddy currents can't do, since they always reduce the inductance. A small steel part, such as the spring in the clasp, would explain it, but I can't check that now.
+The other samples raised the frequency by 2.6–3.8%, which corresponds to blocking only 5–7% of the coil: they were much smaller. In the case of the gold pen, the gold is probably only a thin layer over another metal; that layer is much thinner than the skin depth, so the coil mostly sees the metal underneath. The silver chain is the exception: it *lowered* the frequency, something eddy currents can't do, since they always reduce the inductance. A small steel part, such as the spring in the clasp, would explain it, but I can't check that now.
 
 ### A loose end in the oscillator
 
